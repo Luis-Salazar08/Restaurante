@@ -5,23 +5,21 @@ import { ProtectedRoute } from './routes/ProtectedRoute'
 import { Loading } from './components/ui/Feedback'
 import { ALL_ROLES, ROLES } from './lib/constants'
 
-const page = (path, name) => lazy(() => import(path).then((module) => ({ default: module[name] })))
-
-const DashboardPage = page('./pages/DashboardPage', 'DashboardPage')
-const ProductsPage = page('./pages/ProductsPage', 'ProductsPage')
-const TablesPage = page('./pages/TablesPage', 'TablesPage')
-const OrdersPage = page('./pages/OrdersPage', 'OrdersPage')
-const KitchenPage = page('./pages/KitchenPage', 'KitchenPage')
-const QueuePage = page('./pages/QueuePage', 'QueuePage')
-const PublicQueuePage = page('./pages/PublicQueuePage', 'PublicQueuePage')
-const ChatPage = page('./pages/ChatPage', 'ChatPage')
-const UsersPage = page('./pages/UsersPage', 'UsersPage')
-const PaymentsPage = page('./pages/PaymentsPage', 'PaymentsPage')
-const ReportsPage = page('./pages/ReportsPage', 'ReportsPage')
-const LoginPage = page('./pages/AuthPages', 'LoginPage')
-const RegisterPage = page('./pages/AuthPages', 'RegisterPage')
-const NotFoundPage = page('./pages/StaticPages', 'NotFoundPage')
-const UnauthorizedPage = page('./pages/StaticPages', 'UnauthorizedPage')
+const DashboardPage = lazy(() => import('./pages/DashboardPage').then((m) => ({ default: m.DashboardPage })))
+const ProductsPage = lazy(() => import('./pages/ProductsPage').then((m) => ({ default: m.ProductsPage })))
+const TablesPage = lazy(() => import('./pages/TablesPage').then((m) => ({ default: m.TablesPage })))
+const OrdersPage = lazy(() => import('./pages/OrdersPage').then((m) => ({ default: m.OrdersPage })))
+const KitchenPage = lazy(() => import('./pages/KitchenPage').then((m) => ({ default: m.KitchenPage })))
+const QueuePage = lazy(() => import('./pages/QueuePage').then((m) => ({ default: m.QueuePage })))
+const PublicQueuePage = lazy(() => import('./pages/PublicQueuePage').then((m) => ({ default: m.PublicQueuePage })))
+const ChatPage = lazy(() => import('./pages/ChatPage').then((m) => ({ default: m.ChatPage })))
+const UsersPage = lazy(() => import('./pages/UsersPage').then((m) => ({ default: m.UsersPage })))
+const PaymentsPage = lazy(() => import('./pages/PaymentsPage').then((m) => ({ default: m.PaymentsPage })))
+const ReportsPage = lazy(() => import('./pages/ReportsPage').then((m) => ({ default: m.ReportsPage })))
+const LoginPage = lazy(() => import('./pages/AuthPages').then((m) => ({ default: m.LoginPage })))
+const RegisterPage = lazy(() => import('./pages/AuthPages').then((m) => ({ default: m.RegisterPage })))
+const NotFoundPage = lazy(() => import('./pages/StaticPages').then((m) => ({ default: m.NotFoundPage })))
+const UnauthorizedPage = lazy(() => import('./pages/StaticPages').then((m) => ({ default: m.UnauthorizedPage })))
 
 function Guard({ roles, children }) {
   return <ProtectedRoute allowedRoles={roles}>{children}</ProtectedRoute>
